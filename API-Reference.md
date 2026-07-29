@@ -1,5 +1,9 @@
 # API Reference
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Grounded in `main` @ `b00a35a` / `src/lib.rs` re-exports.
 
 ## Crate root exports

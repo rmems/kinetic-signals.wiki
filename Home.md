@@ -1,5 +1,9 @@
 # kinetic-signals
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 **Streaming feature extraction for high-velocity stochastic signals.**
 
 **Version:** 0.4.0 | **Edition:** 2024 | **MSRV:** 1.85 | **License:** MIT OR Apache-2.0

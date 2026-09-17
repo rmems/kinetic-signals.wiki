@@ -2,13 +2,11 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 **Streaming feature extraction for high-velocity stochastic signals.**
 
-**Version:** 0.4.0 | **Edition:** 2024 | **MSRV:** 1.85 | **License:** MIT OR Apache-2.0
+**Version:** 0.5.0 | **Edition:** 2024 | **MSRV:** 1.98.1 | **License:** MIT OR Apache-2.0
 
-Domain-agnostic Rust crate for streaming statistics, long-memory estimates, point-process intensity, and anomaly metrics. Zero required runtime dependencies; optional `sentry` feature.
+Domain-agnostic Rust crate for streaming statistics, long-memory estimates, point-process intensity, and anomaly metrics. Zero required runtime dependencies; optional `serde` feature serializes snapshots.
 
 **Not** a spike-train analyzer, financial domain adapter, or SNN runtime — those live in consumer crates.
 
@@ -23,6 +21,8 @@ Domain-agnostic Rust crate for streaming statistics, long-memory estimates, poin
 | Entropy | Shannon entropy |
 | Indicators | EMA, SMA, Z-score |
 | Stats | Mean, variance, skewness, excess kurtosis |
+| Snapshot / restore | Versioned checkpoints for `VolEstimator`, `EMA`, `SMA` |
+| Buffer reuse | `*_into` APIs write into caller-owned `Vec`s |
 
 ## Public API (crate root)
 
@@ -35,37 +35,44 @@ Domain-agnostic Rust crate for streaming statistics, long-memory estimates, poin
 | `compute_shannon_entropy` | Entropy |
 | `EMA` / `SMA` / `ZScore` | Indicators |
 | `compute_signal_stats` | Batch moments |
-| `init_sentry` | Optional (`features = ["sentry"]`) |
+| `compute_surprise_sequence_into` / `compute_shannon_entropy_into` / `surprise_sequence_len` | Allocation-reusing output paths |
+| `VolEstimator::snapshot` / `EMA::snapshot` / `SMA::snapshot`, `from_snapshot`, `restore` | Deterministic snapshot / restore |
+| `SnapshotError`, `SNAPSHOT_SCHEMA_VERSION`, `RESTORE_OUTPUT_TOLERANCE`, `MAX_SNAPSHOT_CAPACITY` | Snapshot schema + error types |
 | `prelude` | Re-export convenience module |
 
 ## Start Here
 
 | Page | Description |
 |------|-------------|
-| [Overview](Overview) | Wiki map + Cubic outline |
+| [Overview](Overview) | Wiki map |
 | [Getting Started](Getting-Started) | Install and examples |
 | [Architecture](Architecture) | Design and modules |
-| [Ecosystem Boundaries](Ecosystem-Boundaries) | Owns vs siblings (LIM-9) |
-| [API Reference](API-Reference) | Public symbols |
+| [Ecosystem Boundaries](Ecosystem-Boundaries) | Owns vs siblings |
+| [API Reference](API-Reference) | Public symbols + stability policy |
 | [Hurst](Hurst) | Long memory |
 | [Hawkes](Hawkes) | Point-process intensity |
 | [Surprise](Surprise) | Anomaly z-scores |
-| [Volatility](Volatility) | RMS estimator |
+| [Volatility](Volatility) | RMS estimator + snapshots |
 | [Entropy](Entropy) | Shannon entropy |
-| [Indicators](Indicators) | EMA / SMA / ZScore |
+| [Indicators](Indicators) | EMA / SMA / ZScore + snapshots |
 | [Signal Statistics](Signal-Statistics) | Moments |
 | [Cross-Language Parity](Cross-Language-Parity) | SpikeStream fixtures |
 | [Testing](Testing) | Suite and fixtures |
 | [CI and Quality](CI-and-Quality) | Workflows |
-| [Sentry](Sentry) | Optional monitoring |
 | [Ecosystem](Ecosystem) | Related repos |
 | [Glossary](Glossary) | Terms |
 
 ## Quick start
 
+`kinetic-signals 0.4.0` is published on crates.io; 0.5.0 lives on `main` until
+publication:
+
 ```toml
 [dependencies]
-kinetic-signals = { git = "https://github.com/Limen-Neural/kinetic-signals" }
+# released version:
+kinetic-signals = "0.4"
+# or track main (0.5.0 features: snapshots, _into paths):
+# kinetic-signals = { git = "https://github.com/rmems/kinetic-signals" }
 ```
 
 ```rust
@@ -86,8 +93,8 @@ let _ = vol.rms();
 
 ## Docs
 
-- In-repo: [docs/boundary-matrix.md](https://github.com/Limen-Neural/kinetic-signals/blob/main/docs/boundary-matrix.md)
-- Cubic AI wiki: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/kinetic-signals?page=page-intro)
+- In-repo: [docs/boundary-matrix.md](https://github.com/rmems/kinetic-signals/blob/main/docs/boundary-matrix.md)
+- Crate docs: [docs.rs/kinetic-signals](https://docs.rs/kinetic-signals)
 
 ## License
 
@@ -96,8 +103,6 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `b00a35a` (main, v0.4.0)*
-*Cubic wiki outline: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/kinetic-signals?page=page-intro)*
-
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `e76370c` (main, v0.5.0)*

@@ -2,10 +2,8 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-**Module:** `src/entropy.rs`  
-**API:** `compute_shannon_entropy`, `EntropyResult`
+**Module:** `src/entropy.rs`
+**API:** `compute_shannon_entropy`, `EntropyResult`, `compute_shannon_entropy_into`
 
 Shannon entropy over a histogram of a real-valued sample.
 
@@ -13,16 +11,20 @@ Shannon entropy over a histogram of a real-valued sample.
 use kinetic_signals::compute_shannon_entropy;
 
 let r = compute_shannon_entropy(&[1.0, 2.0, 3.0, 2.0, 1.0], 8);
-// r entropy fields…
+// r.shannon, r.bin_count, …
 ```
+
+**Buffer reuse (0.5.0):** `compute_shannon_entropy_into(data, bins, &mut hist)`
+writes the bin histogram into a caller-owned `Vec<usize>`, resizing and
+overwriting rather than allocating. Output length is `bins` on a
+non-degenerate input; the buffer is **cleared** on degenerate inputs
+(`len < 2`, `bins == 0`, any non-finite sample, overflowed range).
 
 Fixture key: `entropy`.
 
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `b00a35a` (main, v0.4.0)*
-*Cubic wiki outline: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/kinetic-signals?page=page-intro)*
-
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `e76370c` (main, v0.5.0)*

@@ -2,9 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-SpikeStream.jl owns **spike-train** features; kinetic-signals owns **continuous / kinetic** features. Parity is enforced with shared JSON goldens (LIM-31 / LIM-201).
+SpikeStream.jl owns **spike-train** features; kinetic-signals owns **continuous / kinetic** features. Parity is enforced with shared JSON goldens.
 
 ## Fixture
 
@@ -22,13 +20,14 @@ Keys include (non-exhaustive): `hurst`, `hawkes`, `hawkes_streaming*`, `surprise
 | `tests/*_fixture_vectors.rs` | Domain fixture suites |
 | `tests/common/` | Tolerances / assert helpers |
 
-SpikeStream does **not** FFI this crate today — consume each API in its language, or bridge at the app layer. See SpikeStream wiki [Architecture](https://github.com/Limen-Neural/SpikeStream.jl/wiki/Architecture).
+SpikeStream does **not** FFI this crate today — consume each API in its language, or bridge at the app layer. See SpikeStream wiki [Architecture](https://github.com/rmems/SpikeStream.jl/wiki/Architecture).
+
+Non-finite sentinel behavior is Rust-side only: the shared goldens cover
+finite fixture histories, and sentinel cases never change golden outputs.
 
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `b00a35a` (main, v0.4.0)*
-*Cubic wiki outline: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/kinetic-signals?page=page-intro)*
-
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `e76370c` (main, v0.5.0)*

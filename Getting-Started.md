@@ -2,15 +2,24 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 ## Install
+
+`kinetic-signals 0.4.0` is published on crates.io; `0.5.0` is on `main` until
+publication completes (verified 2026-09-16):
 
 ```toml
 [dependencies]
-kinetic-signals = { git = "https://github.com/Limen-Neural/kinetic-signals" }
-# optional:
-# kinetic-signals = { git = "https://github.com/Limen-Neural/kinetic-signals", features = ["sentry"] }
+# released version:
+kinetic-signals = "0.4"
+# or track main for the 0.5.0 APIs:
+# kinetic-signals = { git = "https://github.com/rmems/kinetic-signals" }
+```
+
+Optional serde support (serializes the snapshot types):
+
+```toml
+kinetic-signals = { version = "0.5", features = ["serde"] }
+serde_json = "1"
 ```
 
 From a clone:
@@ -21,7 +30,7 @@ cargo build
 cargo test --all-features
 ```
 
-**MSRV:** Rust ≥ 1.85 (edition 2024).
+**MSRV:** Rust ≥ 1.98.1 (edition 2024; `rust-version = "1.98.1"` in `Cargo.toml`).
 
 ## Minimal examples
 
@@ -54,6 +63,15 @@ vol.push(0.01);
 vol.push(0.02);
 let _ = vol.rms();
 
+// Snapshot / restore — checkpoint and resume a rolling window
+let snap = vol.snapshot();
+let mut resumed = VolEstimator::from_snapshot(&snap).expect("valid snapshot");
+resumed.push(0.015);
+
+// Allocation-reusing sequence output (no per-call Vec)
+let mut out = Vec::new();
+compute_surprise_sequence_into(&[100.0, 101.0, 102.0], &params, &mut out);
+
 // Indicators
 let mut ema = EMA::new(10);
 ema.update(1.0);
@@ -63,14 +81,17 @@ sma.update(1.0);
 // Stats / entropy
 let stats = compute_signal_stats(&[1.0, 2.0, 3.0, 4.0]);
 let ent = compute_shannon_entropy(&[1.0, 2.0, 3.0, 2.0, 1.0], 8);
-let _ = (hr, stats, ent, ema, sma, ZScore::new(0.0, 1.0));
+let _ = (hr, stats, ent, ema, sma, ZScore::compute(2.0, 0.0, 1.0));
 ```
 
-## Demo
+## Upgrading
 
-```bash
-cargo run --example demo
-```
+- From **v0.4.x**: the new `*_into`, `surprise_sequence_len`, and
+  snapshot/restore APIs are additive — existing functions, constructors, and
+  `push`/`update` are unchanged.
+- From a **pre-release** build: remove `features = ["sentry"]` and any
+  `init_sentry()` calls; observability setup belongs in the consuming
+  application.
 
 ## Next
 
@@ -81,8 +102,6 @@ cargo run --example demo
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `b00a35a` (main, v0.4.0)*
-*Cubic wiki outline: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/kinetic-signals?page=page-intro)*
-
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `e76370c` (main, v0.5.0)*

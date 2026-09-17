@@ -2,9 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-Canonical detail: [docs/boundary-matrix.md](https://github.com/Limen-Neural/kinetic-signals/blob/main/docs/boundary-matrix.md) (LIM-9 / GH #10).
+Canonical detail: [docs/boundary-matrix.md](https://github.com/rmems/kinetic-signals/blob/main/docs/boundary-matrix.md).
 
 ## Owns
 
@@ -17,23 +15,25 @@ Canonical detail: [docs/boundary-matrix.md](https://github.com/Limen-Neural/kine
 | Shannon entropy | Complexity |
 | Indicators | EMA, SMA, Z-score |
 | Signal stats | High-order moments |
+| Estimator checkpoints | Snapshot / restore for `VolEstimator`, `EMA`, `SMA` |
 
 ## Does not own
 
 | Area | Owner |
-|------|--------|
-| Spike-train ISI / PSTH / raster | [SpikeStream.jl](https://github.com/Limen-Neural/SpikeStream.jl) |
+|------|-------|
+| Spike-train ISI / PSTH / raster | [SpikeStream.jl](https://github.com/rmems/SpikeStream.jl) |
 | SNN runtime / neuron models | neuromod |
 | Financial adapters / PnL / Greeks | DendriteTrader.jl / metabolic-ledger |
-| Hardware acquisition | silicon-bridge |
+| Hardware acquisition | [silicon-bridge](https://github.com/rmems/silicon-bridge) |
 | Supervisory orchestration | brainstem-daemon |
 | Domain anomaly **policies** | Application layer |
+| Observability / telemetry clients | Application layer (crate is signal extraction only) |
 
 ## Dependencies
 
 | Kind | Crates |
 |------|--------|
-| Allowed runtime | none by default; `sentry` optional |
+| Allowed runtime | none by default; `serde` optional (snapshot serialization) |
 | Forbidden by design | neuromod (leaf crate), SpikeStream bindings, heavy ML, domain finance crates |
 
 ## Cross-repo handoff
@@ -46,13 +46,12 @@ Canonical detail: [docs/boundary-matrix.md](https://github.com/Limen-Neural/kine
 
 ## Thread-safety
 
-All public types are `Send + Sync`. Stateful types (`VolEstimator`, indicators) need `&mut self` for updates.
+All public types are `Send + Sync` (compile-time asserted in `src/lib.rs`).
+Stateful types (`VolEstimator`, indicators) need `&mut self` for updates.
 
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `b00a35a` (main, v0.4.0)*
-*Cubic wiki outline: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/kinetic-signals?page=page-intro)*
-
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `e76370c` (main, v0.5.0)*

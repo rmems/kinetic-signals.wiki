@@ -2,37 +2,40 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 ## Design principles
 
-- **Domain-agnostic** — no finance- or spike-specific types  
-- **Zero required deps** — optional `sentry` only  
-- **Streaming-friendly** — O(1) paths where possible (`compute_hawkes_streaming`, ring-buffer vol, indicators)  
-- **Thread-safe surface** — public types asserted `Send + Sync` in `lib.rs`  
-- **Generic numerics** — `Real` trait (internal) for `f32`/`f64` on Hurst / surprise  
+- **Domain-agnostic** — no finance- or spike-specific types
+- **Zero required deps** — optional `serde` feature only (snapshot serialization)
+- **Streaming-friendly** — O(1) paths where possible (`compute_hawkes_streaming`, ring-buffer vol, indicators)
+- **Thread-safe surface** — public types asserted `Send + Sync` in `lib.rs`
+- **Generic numerics** — sealed private `Real` trait (`f32`/`f64`) for Hurst / surprise
+- **Numeric honesty** — non-finite inputs produce documented finite sentinels, never accidental `NaN` (see [API Reference](API-Reference))
 
 ## Module map
 
 ```text
 kinetic-signals/
 ├── src/
-│   ├── lib.rs           # re-exports, init_sentry, prelude, Send+Sync assert
-│   ├── real.rs          # private Real trait
+│   ├── lib.rs           # re-exports, prelude, Send+Sync assert
+│   ├── real.rs          # private Real trait (f32/f64)
+│   ├── numeric.rs       # finite_or_zero, stable_mean helpers
 │   ├── hurst.rs
 │   ├── hawkes.rs
-│   ├── surprise.rs
-│   ├── volatility.rs
-│   ├── entropy.rs
-│   ├── indicators.rs
-│   └── stats.rs
+│   ├── surprise.rs      # compute_*_into reuse core
+│   ├── volatility.rs    # VolEstimator + snapshots
+│   ├── entropy.rs       # compute_*_into reuse core
+│   ├── indicators.rs    # EMA / SMA + snapshots
+│   ├── stats.rs
+│   └── snapshot.rs       # SnapshotError, schema consts, restore validation
 ├── tests/
 │   ├── fixtures/shared_vectors.json
 │   ├── cross_language_ranges.rs
+│   ├── snapshot.rs
+│   ├── output_reuse.rs
+│   ├── numeric_hardening.rs
 │   └── *_fixture_vectors.rs
 ├── docs/
-│   ├── boundary-matrix.md
-│   └── sentry.md
+│   └── boundary-matrix.md
 └── .github/workflows/
 ```
 
@@ -43,6 +46,23 @@ kinetic-signals/
 | Stateless batch | `compute_hurst`, `compute_hawkes`, `compute_signal_stats`, `compute_shannon_entropy` |
 | Stateful / streaming | `VolEstimator`, `EMA`/`SMA`, `compute_hawkes_streaming`, `compute_surprise_sequence` |
 
+## Data flow (0.5.0)
+
+Streaming estimators accept finite samples via `push`/`update` (non-finite
+inputs are ignored) and expose two checkpointing surfaces:
+
+1. **Snapshot / restore** — `snapshot()` captures a versioned
+   `*Snapshot` struct; `restore(&snap)` or `from_snapshot(&snap)` rebuilds
+   the estimator deterministically (validate-then-mutate: never mutates the
+   destination on failure). Suitable for checkpointing long-running loops.
+2. **Buffer reuse** — `compute_surprise_sequence_into` /
+   `compute_shannon_entropy_into` write into caller-owned `Vec`s so hot loops
+   allocate once and resize only when the window changes.
+
+The allocating wrappers (`compute_surprise_sequence`,
+`compute_shannon_entropy`) delegate to the same `*_into` core, so both paths
+produce identical results.
+
 ## Related
 
 - [Ecosystem Boundaries](Ecosystem-Boundaries)
@@ -51,8 +71,6 @@ kinetic-signals/
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `b00a35a` (main, v0.4.0)*
-*Cubic wiki outline: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/kinetic-signals?page=page-intro)*
-
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `e76370c` (main, v0.5.0)*

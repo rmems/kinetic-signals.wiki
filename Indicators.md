@@ -2,9 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-**Module:** `src/indicators.rs`  
+**Module:** `src/indicators.rs`
 **API:** `EMA`, `SMA`, `ZScore`
 
 Lightweight streaming smoothers / normalizers.
@@ -13,26 +11,38 @@ Lightweight streaming smoothers / normalizers.
 |------|----------|
 | `EMA` | Exponential moving average; α = 2 / (period + 1) |
 | `SMA` | Fixed-capacity simple moving average (ring window) |
-| `ZScore` | Normalize (value − mean) / std |
+| `ZScore` | `ZScore::compute(value, mean, std_dev)` — (value − mean) / std, or `0.0` if `std_dev ≤ 1e-12`, any argument non-finite, or the quotient overflows |
 
 ```rust
 use kinetic_signals::{EMA, SMA, ZScore};
 
 let mut ema = EMA::new(10);
-ema.update(1.0);
+ema.update(1.0);                    // returns f64
 let mut sma = SMA::new(5);
-sma.update(1.0);
-let z = ZScore::new(0.0, 1.0);
-let _ = z.score(2.0);
+sma.update(1.0);                    // returns f64
+let z = ZScore::compute(2.0, 0.0, 1.0);  // 2.0
 ```
 
-All types are `Send + Sync`; mutation needs exclusive `&mut self` where applicable.
+- `EMA::update` / `SMA::update` ignore non-finite samples (state unchanged;
+  return current value, `0` if uninitialized)
+- `SMA::new(0)` succeeds; `update` becomes a no-op returning `0.0`
+- All types are `Send + Sync`; mutation needs exclusive `&mut self` where applicable
+
+## Snapshot / restore (0.5.0)
+
+```rust
+let snap = ema.snapshot();               // EMASnapshot
+let mut resumed = EMA::from_snapshot(&snap).expect("valid snapshot");
+ema.restore(&snap).expect("valid snapshot");
+```
+
+`SMA::snapshot()` stores the Welford-derived window sum. Same restore
+validation contract as `VolEstimator` (schema version, capacity, finiteness,
+no mutation on failure). See [API Reference](API-Reference).
 
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `b00a35a` (main, v0.4.0)*
-*Cubic wiki outline: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/kinetic-signals?page=page-intro)*
-
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `e76370c` (main, v0.5.0)*

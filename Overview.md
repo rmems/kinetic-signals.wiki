@@ -2,29 +2,11 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-Wiki map for **Limen-Neural/kinetic-signals**, grounded in package `main` @ `b00a35a` (v0.4.0).
-
-**Cubic wiki** (topology reference):  
-https://www.cubic.dev/wiki/Limen-Neural/kinetic-signals?page=page-intro
+Wiki map for **rmems/kinetic-signals**, grounded in package `main` @ `e76370c` (v0.5.0).
 
 ## One-line mission
 
 Streaming, domain-agnostic feature extraction for stochastic signals — statistics, long memory, point-process intensity, and surprise — with zero required deps.
-
-## Cubic → GitHub page map
-
-| Cubic page | GitHub wiki |
-|------------|-------------|
-| page-intro | Home, Overview |
-| page-quickstart | Getting Started |
-| page-boundaries | Ecosystem Boundaries |
-| page-arch / page-numerics | Architecture, API Reference |
-| page-hurst … page-stats | Feature pages |
-| page-parity / page-fixtures | Cross-Language Parity |
-| page-tests / page-ci | Testing, CI and Quality |
-| page-sentry | Sentry |
 
 ## Page map
 
@@ -33,19 +15,22 @@ Streaming, domain-agnostic feature extraction for stochastic signals — statist
 | [Home](Home) | Intro + API table |
 | [Getting Started](Getting-Started) | Install |
 | [Architecture](Architecture) | Modules + design |
-| [Ecosystem Boundaries](Ecosystem-Boundaries) | LIM-9 boundary |
-| [API Reference](API-Reference) | Symbols |
+| [Ecosystem Boundaries](Ecosystem-Boundaries) | Ownership boundaries |
+| [API Reference](API-Reference) | Symbols + SemVer policy |
 | Feature pages | Hurst, Hawkes, Surprise, Volatility, Entropy, Indicators, Stats |
 | [Cross-Language Parity](Cross-Language-Parity) | shared_vectors |
 | [Testing](Testing) / [CI and Quality](CI-and-Quality) | Quality |
-| [Sentry](Sentry) | Optional feature |
 | [Ecosystem](Ecosystem) / [Glossary](Glossary) | Context |
+
+**What changed in 0.5.0:** deterministic snapshot/restore for streaming
+estimators, allocation-reusing `*_into` output paths, non-finite input
+hardening, a documented pre-1.0 SemVer contract, and a registry-readiness CI
+gate. The pre-release `sentry` feature and `init_sentry()` were removed
+(observability belongs in consuming applications).
 
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `b00a35a` (main, v0.4.0)*
-*Cubic wiki outline: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/kinetic-signals?page=page-intro)*
-
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `e76370c` (main, v0.5.0)*

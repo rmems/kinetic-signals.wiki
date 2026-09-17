@@ -2,10 +2,8 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-**Module:** `src/surprise.rs`  
-**API:** `compute_surprise`, `compute_surprise_sequence`, `detect_anomaly`, `SurpriseParams`, `SurpriseResult`
+**Module:** `src/surprise.rs`
+**API:** `compute_surprise`, `compute_surprise_sequence`, `detect_anomaly`, `SurpriseParams`, `SurpriseResult`, `surprise_sequence_len`, `compute_surprise_sequence_into`
 
 Anomalous **transition** detection via normalized log-ratio z-scores between consecutive positive samples.
 
@@ -16,7 +14,7 @@ Anomalous **transition** detection via normalized log-ratio z-scores between con
 | `mu` | Expected drift | 0.0 |
 | `sigma` | Per-unit-time volatility | 0.1 |
 | `dt` | Time step | 0.001 |
-| `threshold` | Anomaly |z| limit | 3.0 |
+| `threshold` | Anomaly \|z\| limit | 3.0 |
 
 ## Usage
 
@@ -32,13 +30,21 @@ if detect_anomaly(&s, &params) {
 
 Sequence helper: `compute_surprise_sequence` for multi-step series (incl. drift / non-default fixtures).
 
+**Buffer reuse (0.5.0):** `compute_surprise_sequence_into(values, &params, &mut buf)`
+writes into a caller-owned `Vec<SurpriseResult>`, resizing and overwriting
+rather than allocating. Output length is `surprise_sequence_len(n)` =
+`n.saturating_sub(1)`.
+
+**Non-finite hardening:** non-finite or non-positive samples, non-finite
+params, or `dt < 0` yield a zeroed result (`surprise = z_score = log_return = 0`);
+`sigma ≤ 0` with valid positive samples keeps `log_return` but zeroes
+`z_score`/`surprise`; `detect_anomaly` returns `false` on non-finite input.
+
 Generic over `Real` (`f32`/`f64`). Fixture keys: `surprise`, `surprise_sequence*`.
 
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `b00a35a` (main, v0.4.0)*
-*Cubic wiki outline: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/kinetic-signals?page=page-intro)*
-
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `e76370c` (main, v0.5.0)*

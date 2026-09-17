@@ -2,9 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-**Module:** `src/volatility.rs`  
+**Module:** `src/volatility.rs`
 **API:** `VolEstimator`
 
 Rolling **RMS** volatility of absolute log-returns using a fixed-size ring buffer (streaming, allocation after construction).
@@ -18,15 +16,31 @@ vol.push(0.02);
 let rms = vol.rms();                 // clamped RMS
 ```
 
-- Input type: **`f32`**  
-- Requires `&mut self` for `push`  
+- Input type: **`f32`**
+- Requires `&mut self` for `push`
+- `VolEstimator::new(0)` **panics** (`capacity must be > 0`)
+- Non-finite `push` inputs are **ignored**; empty `rms = 0`; output clamped to `[0, 1]`
 - Fixture key: `volatility` in `shared_vectors.json`
+
+## Snapshot / restore (0.5.0)
+
+```rust
+let snap = vol.snapshot();                       // VolEstimatorSnapshot
+let mut resumed = VolEstimator::from_snapshot(&snap).expect("valid snapshot");
+resumed.push(0.015);
+let mut other = VolEstimator::new(64);
+other.restore(&snap).expect("valid snapshot");
+```
+
+Snapshots store the physical ring (not oldest-first) so `f32` RMS order is
+preserved. Restore validates schema version (`SNAPSHOT_SCHEMA_VERSION = 1`),
+capacity (≤ `MAX_SNAPSHOT_CAPACITY`), sample counts, and finiteness, and
+never mutates the destination on failure (`SnapshotError`). See
+[API Reference](API-Reference).
 
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `b00a35a` (main, v0.4.0)*
-*Cubic wiki outline: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/kinetic-signals?page=page-intro)*
-
+*Last updated: September 16, 2026*
+*Updated by: KAI (Muse) wiki refresh*
+*Package tip reference: `e76370c` (main, v0.5.0)*

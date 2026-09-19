@@ -1,5 +1,7 @@
 # kinetic-signals
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/kinetic-signals?branch=main)
+
 ![Wiki hero](assets/hero-16x9.jpg)
 
 **Streaming feature extraction for high-velocity stochastic signals.**

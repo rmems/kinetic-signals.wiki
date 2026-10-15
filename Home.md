@@ -40,6 +40,7 @@ Domain-agnostic Rust crate for streaming statistics, long-memory estimates, poin
 | `compute_surprise_sequence_into` / `compute_shannon_entropy_into` / `surprise_sequence_len` | Allocation-reusing output paths |
 | `VolEstimator::snapshot` / `EMA::snapshot` / `SMA::snapshot`, `from_snapshot`, `restore` | Deterministic snapshot / restore |
 | `SnapshotError`, `SNAPSHOT_SCHEMA_VERSION`, `RESTORE_OUTPUT_TOLERANCE`, `MAX_SNAPSHOT_CAPACITY` | Snapshot schema + error types |
+| `MAX_ENTROPY_BINS` | Supported histogram `bins` ceiling for entropy |
 | `prelude` | Re-export convenience module |
 
 ## Start Here
@@ -108,3 +109,5 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 *Last updated: September 16, 2026*
 *Updated by: KAI (Muse) wiki refresh*
 *Package tip reference: `e76370c` (main, v0.5.0)*
+
+*Refreshed: October 14, 2026 · Wiki Keeper (Grok Bot) · Code reference: `9ccdb29` (main)*

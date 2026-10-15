@@ -26,6 +26,9 @@ let z = ZScore::compute(2.0, 0.0, 1.0);  // 2.0
 - `EMA::update` / `SMA::update` ignore non-finite samples (state unchanged;
   return current value, `0` if uninitialized)
 - `SMA::new(0)` succeeds; `update` becomes a no-op returning `0.0`
+- `SMA::new` panics when `capacity > MAX_SNAPSHOT_CAPACITY` (`1_000_000`);
+  snapshot restore enforces the same `0..=MAX_SNAPSHOT_CAPACITY` range
+- EMA restore rejects smoothing factors outside `(0, 2]`
 - All types are `Send + Sync`; mutation needs exclusive `&mut self` where applicable
 
 ## Snapshot / restore (0.5.0)
@@ -46,3 +49,5 @@ no mutation on failure). See [API Reference](API-Reference).
 *Last updated: September 16, 2026*
 *Updated by: KAI (Muse) wiki refresh*
 *Package tip reference: `e76370c` (main, v0.5.0)*
+
+*Refreshed: October 14, 2026 · Wiki Keeper (Grok Bot) · Code reference: `9ccdb29` (main)*

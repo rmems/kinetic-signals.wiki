@@ -16,6 +16,12 @@ Self-exciting point-process intensity estimation.
 | `beta` | Exponential decay rate | 1.0 |
 | `dt` | Reference time step | 0.001 |
 
+`beta >= 0` is the accepted contract. `beta == 0` (including `-0.0`) is the
+non-decaying limit: the decay factor is exactly `1.0`, so excitation
+accumulates without decaying, even across very large finite gaps. Batch and
+streaming share one decay-factor helper, so they agree on this case
+(covered by `tests/hawkes_zero_decay.rs`).
+
 ## Batch
 
 ```rust
@@ -49,3 +55,5 @@ Fixture keys: `hawkes`, `hawkes_streaming`, `hawkes_streaming_*` in `shared_vect
 *Last updated: September 16, 2026*
 *Updated by: KAI (Muse) wiki refresh*
 *Package tip reference: `e76370c` (main, v0.5.0)*
+
+*Refreshed: October 14, 2026 · Wiki Keeper (Grok Bot) · Code reference: `9ccdb29` (main)*

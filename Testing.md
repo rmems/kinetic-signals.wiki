@@ -19,11 +19,25 @@ cargo fmt --check
 | `tests/output_reuse.rs` | `*_into` reuse contract |
 | `tests/numeric_hardening.rs` | Non-finite input sentinels |
 | `tests/readme_usage.rs` | README examples stay green |
+| `tests/hawkes_zero_decay.rs` | `beta == 0` non-decaying contract |
+| `tests/hawkes_generated.rs` | Deterministic batch/streaming prefix equivalence |
+| `tests/snapshot_v1_frozen.rs` + `fixtures/snapshot_v1_frozen.json` | Frozen schema-v1 payloads; continuation compatibility |
+| `tests/fixtures/snapshot_replay.json` | Snapshot/restore replay fixture |
 | `tests/fixtures/shared_vectors.json` | Canonical vectors |
 
 Dev-deps: `serde_json`.
 
 Coverage: `cargo llvm-cov --all-features --workspace` (see CI coverage workflow).
+
+## Packaged-crate consumer gate (RM-1880)
+
+`scripts/verify_package.sh [EVIDENCE_DIR]` verifies that the packaged
+`.crate` artifact (not the checkout) builds and runs for isolated
+default-feature and `serde`-feature consumers, and that snapshot continuation
+(serialize → deserialize → validate → restore → continue) matches an
+uninterrupted estimator for `VolEstimator`, `EMA`, and `SMA`. It refuses a
+dirty working tree and writes evidence under `target/package-evidence` by
+default. CI also runs `cargo-semver-checks` against the `v0.4.0` baseline.
 
 ## Registry-readiness gate (#49)
 
@@ -53,3 +67,5 @@ to the registry version only after the registry version is live.
 *Last updated: September 16, 2026*
 *Updated by: KAI (Muse) wiki refresh*
 *Package tip reference: `e76370c` (main, v0.5.0)*
+
+*Refreshed: October 14, 2026 · Wiki Keeper (Grok Bot) · Code reference: `9ccdb29` (main)*

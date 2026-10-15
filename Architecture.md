@@ -39,6 +39,17 @@ kinetic-signals/
 └── .github/workflows/
 ```
 
+```mermaid
+flowchart LR
+    S[finite samples / event times] --> B[Stateless batch<br/>compute_hurst · compute_hawkes<br/>compute_signal_stats · compute_shannon_entropy]
+    S --> E[Streaming estimators<br/>VolEstimator · EMA · SMA<br/>compute_hawkes_streaming]
+    B --> INTO[*_into cores<br/>caller-owned Vec reuse]
+    INTO --> W[allocating wrappers<br/>compute_surprise_sequence · compute_shannon_entropy]
+    E -->|snapshot()| SN[*Snapshot<br/>SNAPSHOT_SCHEMA_VERSION]
+    SN -->|validate then restore / from_snapshot| E
+    SN -.optional serde feature.-> SER[serialized checkpoint]
+```
+
 ## Batch vs streaming
 
 | Style | Examples |
@@ -74,3 +85,5 @@ produce identical results.
 *Last updated: September 16, 2026*
 *Updated by: KAI (Muse) wiki refresh*
 *Package tip reference: `e76370c` (main, v0.5.0)*
+
+*Refreshed: October 14, 2026 · Wiki Keeper (Grok Bot) · Code reference: `9ccdb29` (main)*

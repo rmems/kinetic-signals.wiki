@@ -2,7 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-Grounded in `main` @ `e76370c` / `src/lib.rs` re-exports (v0.5.0).
+Grounded in `main` @ `760995f` / `src/lib.rs` re-exports (v0.5.0).
 
 ## Crate root exports
 
@@ -60,9 +60,15 @@ Schema constants:
 | `MAX_SNAPSHOT_CAPACITY` | `1_000_000`; larger capacities are rejected |
 | `SnapshotError` | `IncompatibleVersion`, `InvalidCapacity`, `InvalidLength`, `NonFinite`, `InconsistentState`, `AllocationFailed` |
 
+`InvalidCapacity` display (#84): **"snapshot capacity is outside the supported
+range"** (covers over-ceiling restores and zero volatility capacity; SMA
+capacity `0` is a valid no-op and is not an error).
+
 Restore validates schema version, window sizes, sample counts, and finiteness.
 Non-finite `push`/`update` inputs are ignored by the live estimators and
-therefore never appear in snapshots.
+therefore never appear in snapshots. Codec decode failures are separate from
+`SnapshotError` — see the schema-v1 contract on [Architecture](Architecture)
+(#79, #83).
 
 Optional `serde` feature derives `Serialize` / `Deserialize` on the snapshot
 types (pair with a format crate such as `serde_json` in the consuming
@@ -196,3 +202,5 @@ Release profile: `opt-level = 3`, LTO, single codegen unit.
 *Last updated: September 16, 2026*
 *Updated by: KAI (Muse) wiki refresh*
 *Package tip reference: `e76370c` (main, v0.5.0)*
+
+*Refreshed: October 15, 2026 · Wiki Keeper (Grok Bot) · Code reference: `760995f` (main)*

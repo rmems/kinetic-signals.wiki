@@ -30,7 +30,7 @@ cargo build
 cargo test --all-features
 ```
 
-**MSRV:** Rust ≥ 1.98.1 (edition 2024; `rust-version = "1.98.1"` in `Cargo.toml`).
+**MSRV:** Rust ≥ 1.98.1 (edition 2024; `rust-version = "1.98.1"` in `Cargo.toml`). Development and CI pin Rust **1.99.0** via `rust-toolchain.toml` (RM-2052 / #82); the MSRV job still runs `cargo +1.98.1 check`.
 
 ## Minimal examples
 
@@ -86,9 +86,11 @@ let _ = (hr, stats, ent, ema, sma, ZScore::compute(2.0, 0.0, 1.0));
 
 ## Upgrading
 
-- From **v0.4.x**: the new `*_into`, `surprise_sequence_len`, and
-  snapshot/restore APIs are additive — existing functions, constructors, and
-  `push`/`update` are unchanged.
+- From **v0.4.x**: snapshot/restore, `*_into`, and `surprise_sequence_len` are
+  additive for callers that stay within capacity ceilings. Intentional 0.5.0
+  breaks: `VolEstimator::new` / `SMA::new` panic when
+  `capacity > MAX_SNAPSHOT_CAPACITY` (`1_000_000`); entropy rejects
+  `bins > MAX_ENTROPY_BINS` with the zeroed sentinel. See CHANGELOG Breaking.
 - From a **pre-release** build: remove `features = ["sentry"]` and any
   `init_sentry()` calls; observability setup belongs in the consuming
   application.
@@ -105,3 +107,5 @@ let _ = (hr, stats, ent, ema, sma, ZScore::compute(2.0, 0.0, 1.0));
 *Last updated: September 16, 2026*
 *Updated by: KAI (Muse) wiki refresh*
 *Package tip reference: `e76370c` (main, v0.5.0)*
+
+*Refreshed: October 15, 2026 · Wiki Keeper (Grok Bot) · Code reference: `760995f` (main)*

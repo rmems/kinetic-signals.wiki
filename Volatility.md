@@ -34,8 +34,11 @@ other.restore(&snap).expect("valid snapshot");
 
 Snapshots store the physical ring (not oldest-first) so `f32` RMS order is
 preserved. Restore validates schema version (`SNAPSHOT_SCHEMA_VERSION = 1`),
-capacity (≤ `MAX_SNAPSHOT_CAPACITY`), sample counts, and finiteness, and
-never mutates the destination on failure (`SnapshotError`). See
+capacity in `1..=MAX_SNAPSHOT_CAPACITY`, sample counts, and finiteness, and
+never mutates the destination on failure (`SnapshotError`).
+`VolEstimator::new` / restore reject capacity above the ceiling (0.5.0 break).
+`InvalidCapacity` means the declared capacity is outside the supported range
+(#84). Schema-v1 persistence guarantees: [Architecture](Architecture). See
 [API Reference](API-Reference).
 
 
@@ -44,3 +47,5 @@ never mutates the destination on failure (`SnapshotError`). See
 *Last updated: September 16, 2026*
 *Updated by: KAI (Muse) wiki refresh*
 *Package tip reference: `e76370c` (main, v0.5.0)*
+
+*Refreshed: October 15, 2026 · Wiki Keeper (Grok Bot) · Code reference: `760995f` (main)*

@@ -2,20 +2,34 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-Workflows under `.github/workflows/` (main @ `e76370c`).
+Workflows under `.github/workflows/` (main @ `760995f`).
 
 | Workflow | Role |
 |----------|------|
-| `ci.yml` | fmt, clippy `--all-features`, build, test; MSRV job **1.98.1** |
-| `coverage.yml` | cargo-llvm-cov + Codecov |
-| `docker.yml` | Containerized build + test (buildx; no registry push) |
+| `ci.yml` | fmt, clippy `--all-features`, build, test on **1.99.0**; MSRV job **1.98.1** via `cargo +1.98.1 check` |
+| `coverage.yml` | cargo-llvm-cov + Codecov (1.99.0) |
+| `docker.yml` | Containerized build + test (Dockerfile `rust:1.99.0-slim`; no registry push) |
 
 Triggers: push/PR to `main` (per workflow). Qodana was removed after the
 Cloud membership expired; DeepSource **rust** and **secrets** analyzers are
 enabled via `.deepsource.toml`.
 
-Toolchain: Rust **1.98.1** (pinned `dtolnay/rust-toolchain`, MSRV job
-lockstep with `rust-version = "1.98.1"` in `Cargo.toml`).
+Toolchain split (RM-2052 / #82):
+
+- **Development / CI:** Rust **1.99.0** (`rust-toolchain.toml` `channel`,
+  Dockerfile, fmt/clippy/test/coverage jobs via `dtolnay/rust-toolchain`).
+- **MSRV:** `Cargo.toml` `rust-version = "1.98.1"`; the `msrv` job installs
+  1.98.1 and must invoke `cargo +1.98.1` so `rust-toolchain.toml` does not
+  override it.
+
+## Package allowlist
+
+`Cargo.toml` uses an explicit `include` allowlist (not `exclude`) as the
+crates.io surface: `Cargo.toml`, `CHANGELOG.md`, `README.md`, both license
+files, `/src`, and `/examples`. Dev-only paths stay out by omission
+(`docs/`, `tests/`, `scripts/`, `Dockerfile`, `.github/`,
+`rust-toolchain.toml`, agent/CI config). `scripts/verify_package.sh` audits
+the packaged `.crate`. The `output_reuse` bench stays unpackaged.
 
 Local parity:
 
@@ -23,6 +37,7 @@ Local parity:
 cargo fmt --check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-features
+cargo +1.98.1 check   # MSRV
 ```
 
 Docker (build + test, no push):
@@ -37,9 +52,10 @@ Note: the pre-release `sentry` feature and its `sentry-release.yml` workflow
 were removed from the published crate (#55). Observability integrations are
 owned by consuming applications.
 
+0.5.0 qualification evidence (not a publish authorization) lives in
+`docs/release-evidence-0.5.0.md` (#84); candidate SHA recorded there may lag
+`main`.
 
 ---
 
-*Last updated: September 16, 2026*
-*Updated by: KAI (Muse) wiki refresh*
-*Package tip reference: `e76370c` (main, v0.5.0)*
+*Refreshed: October 15, 2026 · Wiki Keeper (Grok Bot) · Code reference: `760995f` (main)*

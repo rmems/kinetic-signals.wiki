@@ -40,8 +40,10 @@ ema.restore(&snap).expect("valid snapshot");
 ```
 
 `SMA::snapshot()` stores the Welford-derived window sum. Same restore
-validation contract as `VolEstimator` (schema version, capacity, finiteness,
-no mutation on failure). See [API Reference](API-Reference).
+validation contract as `VolEstimator` (schema version, capacity in
+`0..=MAX_SNAPSHOT_CAPACITY`, finiteness, no mutation on failure).
+`InvalidCapacity` display covers over-ceiling restores; capacity `0` is valid
+(#84). See [API Reference](API-Reference) and [Architecture](Architecture).
 
 
 ---
@@ -51,3 +53,5 @@ no mutation on failure). See [API Reference](API-Reference).
 *Package tip reference: `e76370c` (main, v0.5.0)*
 
 *Refreshed: October 14, 2026 · Wiki Keeper (Grok Bot) · Code reference: `9ccdb29` (main)*
+
+*Refreshed: October 15, 2026 · Wiki Keeper (Grok Bot) · Code reference: `760995f` (main)*

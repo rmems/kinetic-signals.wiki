@@ -6,7 +6,7 @@
 
 **Streaming feature extraction for high-velocity stochastic signals.**
 
-**Version:** 0.5.0 | **Edition:** 2024 | **MSRV:** 1.98.1 | **License:** MIT OR Apache-2.0
+**Version:** 0.5.0 | **Edition:** 2024 | **MSRV:** 1.98.1 | **Dev/CI toolchain:** 1.99.0 | **License:** MIT OR Apache-2.0
 
 Domain-agnostic Rust crate for streaming statistics, long-memory estimates, point-process intensity, and anomaly metrics. Zero required runtime dependencies; optional `serde` feature serializes snapshots.
 
@@ -110,4 +110,4 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 *Updated by: KAI (Muse) wiki refresh*
 *Package tip reference: `e76370c` (main, v0.5.0)*
 
-*Refreshed: October 14, 2026 · Wiki Keeper (Grok Bot) · Code reference: `9ccdb29` (main)*
+*Refreshed: October 15, 2026 · Wiki Keeper (Grok Bot) · Code reference: `760995f` (main)*

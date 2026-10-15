@@ -76,3 +76,5 @@ to the registry version only after the registry version is live.
 *Package tip reference: `e76370c` (main, v0.5.0)*
 
 *Refreshed: October 14, 2026 · Wiki Keeper (Grok Bot) · Code reference: `9ccdb29` (main)*
+
+*Refreshed: October 15, 2026 · Wiki Keeper (Grok Bot) · Code reference: `760995f` (main)*

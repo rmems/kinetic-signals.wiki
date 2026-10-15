@@ -26,16 +26,22 @@ kinetic-signals/
 │   ├── entropy.rs       # compute_*_into reuse core
 │   ├── indicators.rs    # EMA / SMA + snapshots
 │   ├── stats.rs
-│   └── snapshot.rs       # SnapshotError, schema consts, restore validation
+│   └── snapshot.rs      # SnapshotError, schema-v1 contract, restore validation
 ├── tests/
 │   ├── fixtures/shared_vectors.json
+│   ├── fixtures/snapshot_v1_frozen.json
+│   ├── fixtures/snapshot_replay.json
 │   ├── cross_language_ranges.rs
 │   ├── snapshot.rs
+│   ├── snapshot_v1_frozen.rs
 │   ├── output_reuse.rs
 │   ├── numeric_hardening.rs
 │   └── *_fixture_vectors.rs
 ├── docs/
-│   └── boundary-matrix.md
+│   ├── boundary-matrix.md
+│   └── release-evidence-0.5.0.md
+├── scripts/
+│   └── verify_package.sh
 └── .github/workflows/
 ```
 
@@ -45,7 +51,7 @@ flowchart LR
     S --> E[Streaming estimators<br/>VolEstimator · EMA · SMA<br/>compute_hawkes_streaming]
     B --> INTO[*_into cores<br/>caller-owned Vec reuse]
     INTO --> W[allocating wrappers<br/>compute_surprise_sequence · compute_shannon_entropy]
-    E -->|snapshot()| SN[*Snapshot<br/>SNAPSHOT_SCHEMA_VERSION]
+    E -->|snapshot()| SN[*Snapshot<br/>schema v1]
     SN -->|validate then restore / from_snapshot| E
     SN -.optional serde feature.-> SER[serialized checkpoint]
 ```
@@ -56,6 +62,43 @@ flowchart LR
 |-------|----------|
 | Stateless batch | `compute_hurst`, `compute_hawkes`, `compute_signal_stats`, `compute_shannon_entropy` |
 | Stateful / streaming | `VolEstimator`, `EMA`/`SMA`, `compute_hawkes_streaming`, `compute_surprise_sequence` |
+
+## Schema-v1 persistence (#79, #83)
+
+`src/snapshot.rs` documents the 0.5.x checkpoint contract (`SNAPSHOT_SCHEMA_VERSION = 1`):
+
+- All **0.5.x** patch releases keep reading valid v1 checkpoints and the
+  continuation guarantee. A breaking snapshot edit bumps
+  `SNAPSHOT_SCHEMA_VERSION` and requires a breaking crate release (add /
+  remove / rename / retype a field, change state ordering/meaning, or change
+  validation so valid v1 state is rejected or continues outside the
+  guarantee). Rejecting state already invalid under v1 does not need a bump.
+  No v2 or automatic migration is defined.
+- Optional `serde` derives are **format-agnostic** — not a canonical JSON or
+  permanent codec byte promise. Applications own codec choice and should keep
+  producer crate version, estimator type, and codec metadata separately.
+  Schema-v1 writers must emit only the defined fields.
+- **Decode ≠ validate.** Codec failures (missing fields, wrong types) are
+  codec errors, not `SnapshotError`. After a successful decode, restore still
+  validates: wrong version → `IncompatibleVersion`; unsupported capacity →
+  `InvalidCapacity`; bad lengths → `InvalidLength`; non-finite state →
+  `NonFinite`; contradictory fields → `InconsistentState`. Failed restore
+  never mutates the destination. `AllocationFailed` can appear while
+  reserving a validated buffer.
+- **Untrusted input:** decoding `samples` / `window` can allocate **before**
+  validation. `MAX_SNAPSHOT_CAPACITY` bounds constructors and restore, not
+  deserialization — bound transport/file reads separately.
+- **Continuation:** for valid API-produced state, identical continuation
+  inputs, and a codec round-trip that preserves numerical values, post-restore
+  outputs match uninterrupted processing within absolute
+  `RESTORE_OUTPUT_TOLERANCE` (`1e-6`). Portable persistence does not promise
+  bit-identical results across crate/compiler/target or codec changes.
+
+Capacity ranges shared by construction and restore: `VolEstimator`
+`1..=MAX_SNAPSHOT_CAPACITY`; `SMA` `0..=MAX_SNAPSHOT_CAPACITY` (zero is a
+no-op). `SnapshotError::InvalidCapacity` display text is **"snapshot capacity
+is outside the supported range"** (#84) — not "greater than zero" (SMA
+capacity 0 is valid; over-ceiling restores also use this variant).
 
 ## Data flow (0.5.0)
 
@@ -78,12 +121,8 @@ produce identical results.
 
 - [Ecosystem Boundaries](Ecosystem-Boundaries)
 - [API Reference](API-Reference)
-
+- [CI and Quality](CI-and-Quality)
 
 ---
 
-*Last updated: September 16, 2026*
-*Updated by: KAI (Muse) wiki refresh*
-*Package tip reference: `e76370c` (main, v0.5.0)*
-
-*Refreshed: October 14, 2026 · Wiki Keeper (Grok Bot) · Code reference: `9ccdb29` (main)*
+*Refreshed: October 15, 2026 · Wiki Keeper (Grok Bot) · Code reference: `760995f` (main)*

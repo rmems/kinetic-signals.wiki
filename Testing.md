@@ -29,6 +29,13 @@ Dev-deps: `serde_json`.
 
 Coverage: `cargo llvm-cov --all-features --workspace` (see CI coverage workflow).
 
+## Benchmarks
+
+`benches/output_reuse.rs` (`cargo bench`) times allocating
+`compute_surprise_sequence` against caller-buffer
+`compute_surprise_sequence_into`. Allocation counts for the same path are
+asserted in `tests/output_reuse.rs` with a test allocator.
+
 ## Packaged-crate consumer gate (RM-1880)
 
 `scripts/verify_package.sh [EVIDENCE_DIR]` verifies that the packaged

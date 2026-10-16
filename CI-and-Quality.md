@@ -2,15 +2,16 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-Workflows under `.github/workflows/` (main @ `760995f`).
+Workflows under `.github/workflows/` (main @ `3eb02dd`).
 
 | Workflow | Role |
 |----------|------|
 | `ci.yml` | fmt, clippy `--all-features`, build, test on **1.99.0**; MSRV job **1.98.1** via `cargo +1.98.1 check` |
 | `coverage.yml` | cargo-llvm-cov + Codecov (1.99.0) |
 | `docker.yml` | Containerized build + test (Dockerfile `rust:1.99.0-slim`; no registry push) |
+| `linear-release.yml` | Reports a release to Linear via `linear/linear-release-action` (#86). Runs on a published release, a `v*` tag push, or manual dispatch; a tag push syncs commits since the previous stable `vX.Y.Z` tag, a manual run is a dry run, and only a published release marks the Linear release complete. Needs the `LINEAR_ACCESS_KEY` secret. |
 
-Triggers: push/PR to `main` (per workflow). Qodana was removed after the
+Triggers: push/PR to `main` for `ci`, `coverage`, and `docker` (per workflow); `linear-release` runs on release events only. Qodana was removed after the
 Cloud membership expired; DeepSource **rust** and **secrets** analyzers are
 enabled via `.deepsource.toml`.
 
@@ -21,6 +22,14 @@ Toolchain split (RM-2052 / #82):
 - **MSRV:** `Cargo.toml` `rust-version = "1.98.1"`; the `msrv` job installs
   1.98.1 and must invoke `cargo +1.98.1` so `rust-toolchain.toml` does not
   override it.
+
+## docs.rs build
+
+`[package.metadata.docs.rs]` builds with `all-features = true` and
+`rustdoc-args = ["--cfg", "docsrs"]`, so the optional `serde` impls show up
+on docs.rs. `src/lib.rs` sets `#![warn(missing_docs)]` and
+`#![cfg_attr(docsrs, feature(doc_cfg))]`, and its crate docs now carry a
+Quick start and a feature-flag table (#86).
 
 ## Package allowlist
 
@@ -58,4 +67,4 @@ owned by consuming applications.
 
 ---
 
-*Refreshed: October 15, 2026 · Wiki Keeper (Grok Bot) · Code reference: `760995f` (main)*
+*Refreshed: October 15, 2026 · Wiki Keeper (Grok Bot) · Code reference: `3eb02dd` (main)*

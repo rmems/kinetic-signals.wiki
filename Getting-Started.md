@@ -4,15 +4,11 @@
 
 ## Install
 
-`kinetic-signals 0.4.0` is published on crates.io; `0.5.0` is on `main` until
-publication completes (verified 2026-09-16):
+`kinetic-signals 0.5.0` is published on crates.io (released 2026-10-16; README and CHANGELOG updated in [#88](https://github.com/rmems/kinetic-signals/pull/88)). It includes the snapshot/restore APIs and the optional `serde` feature:
 
 ```toml
 [dependencies]
-# released version:
-kinetic-signals = "0.4"
-# or track main for the 0.5.0 APIs:
-# kinetic-signals = { git = "https://github.com/rmems/kinetic-signals" }
+kinetic-signals = "0.5"
 ```
 
 Optional serde support (serializes the snapshot types):

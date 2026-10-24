@@ -61,9 +61,7 @@ Note: the pre-release `sentry` feature and its `sentry-release.yml` workflow
 were removed from the published crate (#55). Observability integrations are
 owned by consuming applications.
 
-0.5.0 qualification evidence (not a publish authorization) lives in
-`docs/release-evidence-0.5.0.md` (#84); candidate SHA recorded there may lag
-`main`.
+0.5.0 qualification evidence lives in `docs/release-evidence-0.5.0.md` (#84). 0.5.0 was published to crates.io on 2026-10-16; #88 dated the CHANGELOG entry and changed `RELEASING.md` so the GitHub Release is created from the matching dated changelog entry.
 
 ---
 

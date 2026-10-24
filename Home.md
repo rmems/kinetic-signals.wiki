@@ -67,15 +67,11 @@ Domain-agnostic Rust crate for streaming statistics, long-memory estimates, poin
 
 ## Quick start
 
-`kinetic-signals 0.4.0` is published on crates.io; 0.5.0 lives on `main` until
-publication:
+`kinetic-signals 0.5.0` is published on crates.io (2026-10-16, [#88](https://github.com/rmems/kinetic-signals/pull/88)):
 
 ```toml
 [dependencies]
-# released version:
-kinetic-signals = "0.4"
-# or track main (0.5.0 features: snapshots, _into paths):
-# kinetic-signals = { git = "https://github.com/rmems/kinetic-signals" }
+kinetic-signals = "0.5"
 ```
 
 ```rust

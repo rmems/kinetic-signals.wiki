@@ -1,8 +1,10 @@
 # kinetic-signals
 
-[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/kinetic-signals?branch=main)
+![Several raw flowing waveforms enter an array of parallel analytical channels and emerge as discrete feature traces](assets/wiki-cover.png)
 
-![Wiki hero](assets/hero-16x9.jpg)
+*Wiki cover illustration by Codex (OpenAI).*
+
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/kinetic-signals?branch=main)
 
 **Streaming feature extraction for high-velocity stochastic signals.**
 
@@ -109,7 +111,6 @@ let _ = vol.rms();
 ## License
 
 Dual-licensed under MIT or Apache-2.0 at your option.
-
 
 ---
 

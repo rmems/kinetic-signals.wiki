@@ -26,7 +26,7 @@ cargo build
 cargo test --all-features
 ```
 
-**MSRV:** Rust ≥ 1.98.1 (edition 2024; `rust-version = "1.98.1"` in `Cargo.toml`). Development and CI pin Rust **1.99.0** via `rust-toolchain.toml` (RM-2052 / #82); the MSRV job still runs `cargo +1.98.1 check`.
+**MSRV** is Rust 1.85, as declared in [`Cargo.toml`](https://github.com/rmems/kinetic-signals/blob/21dcbc1f05cd13fd8a70407a3865657bcf01dd1b/Cargo.toml). Development and CI use Rust **1.99.0** via `rust-toolchain.toml`. The MSRV job reads the manifest and runs check and test on that version.
 
 ## Minimal examples
 

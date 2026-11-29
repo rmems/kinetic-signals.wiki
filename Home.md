@@ -6,7 +6,7 @@
 
 **Streaming feature extraction for high-velocity stochastic signals.**
 
-**Version:** 0.5.0 | **Edition:** 2024 | **MSRV:** 1.98.1 | **Dev/CI toolchain:** 1.99.0 | **License:** MIT OR Apache-2.0
+**Version:** 0.5.0 | **Edition:** 2024 | **MSRV:** 1.85 | **Dev/CI toolchain:** 1.99.0 | **License:** MIT OR Apache-2.0
 
 Domain-agnostic Rust crate for streaming statistics, long-memory estimates, point-process intensity, and anomaly metrics. Zero required runtime dependencies; optional `serde` feature serializes snapshots.
 
@@ -42,6 +42,17 @@ Domain-agnostic Rust crate for streaming statistics, long-memory estimates, poin
 | `SnapshotError`, `SNAPSHOT_SCHEMA_VERSION`, `RESTORE_OUTPUT_TOLERANCE`, `MAX_SNAPSHOT_CAPACITY` | Snapshot schema + error types |
 | `MAX_ENTROPY_BINS` | Supported histogram `bins` ceiling for entropy |
 | `prelude` | Re-export convenience module |
+
+## Choose an API
+
+| Job | API |
+|-----|-----|
+| Calculate over a set of samples | Use one-shot functions such as `compute_hurst`, `compute_surprise`, and `compute_shannon_entropy`. See the [crate exports](https://github.com/rmems/kinetic-signals/blob/21dcbc1f05cd13fd8a70407a3865657bcf01dd1b/src/lib.rs) for the available functions. |
+| Update as samples arrive | Keep an [`EMA` or `SMA`](https://github.com/rmems/kinetic-signals/blob/21dcbc1f05cd13fd8a70407a3865657bcf01dd1b/src/indicators.rs) and call `update`, or use [`VolEstimator`](https://github.com/rmems/kinetic-signals/blob/21dcbc1f05cd13fd8a70407a3865657bcf01dd1b/src/volatility.rs) with `push` and `rms`. |
+| Resume an estimator after a restart | Use `snapshot` and then `from_snapshot` or `restore`. The optional `serde` feature covers the three [versioned estimator snapshot types](https://github.com/rmems/kinetic-signals/blob/21dcbc1f05cd13fd8a70407a3865657bcf01dd1b/src/snapshot.rs). |
+| Reuse a buffer across batch calls | Pass a caller-owned vector to [`compute_surprise_sequence_into`](https://github.com/rmems/kinetic-signals/blob/21dcbc1f05cd13fd8a70407a3865657bcf01dd1b/src/surprise.rs) or [`compute_shannon_entropy_into`](https://github.com/rmems/kinetic-signals/blob/21dcbc1f05cd13fd8a70407a3865657bcf01dd1b/src/entropy.rs). |
+
+[DeepWiki API selection guide](https://deepwiki.com/search/2dd430de-3b3f-48c4-9a9f-a02693dc9b9a)
 
 ## Start Here
 

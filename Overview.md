@@ -27,7 +27,7 @@ estimators (schema-v1 persistence contract in `src/snapshot.rs`),
 allocation-reusing `*_into` output paths, non-finite input hardening,
 capacity ceilings (`MAX_SNAPSHOT_CAPACITY`), a documented pre-1.0 SemVer
 contract, and a registry-readiness CI gate. Dev/CI toolchain is 1.99.0 while
-MSRV stays 1.98.1 (#82). The pre-release `sentry` feature and `init_sentry()`
+the current manifest declares MSRV 1.85 (#90). The pre-release `sentry` feature and `init_sentry()`
 were removed (observability belongs in consuming applications).
 
 
